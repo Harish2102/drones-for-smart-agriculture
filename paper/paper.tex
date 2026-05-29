@@ -1,0 +1,731 @@
+%Version 3 December 2023
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%======================================================%%
+%% to compile with pdflatex/xelatex use pdflatex option %%
+%%======================================================%%
+
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-vancouver.bst, sn-chicago.bst%  
+ 
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style 
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver,Numbered]{sn-jnl}% Vancouver Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style 
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+\usepackage{textcomp}%
+
+\usepackage{caption} % Add caption package
+
+\captionsetup{ % Set up caption options
+    justification=centering % This centers all captions
+}
+
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title{Enhancing Precision Agriculture: Integration of UAVs and Ground Robots for Efficient Crop Management and Pesticide Spraying}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+% \author[1]{\fnm{Aditya} \sur{Kulkarni}}\email{adityack100@gmail.com}
+
+% \author[1]{\fnm{Harish} \sur{Balasubramanian}}\email{harish.bala2001@yahoo.com}
+
+% \author[1]{\fnm{Vrushali} \sur{Varude}}\email{rituvarude182@gmail.com}
+
+% \author[2]{\fnm{Dr. Sujata} \sur{Kulkarni}}\email{sujata\_kulkarni@spit.ac.in}
+
+% \author[3]{\fnm{Dr. Kiran} \sur{Kulkarni}}\email{kiran.talele@spit.ac.in}
+
+% \affil[1]{\orgdiv{Electronics and Telecommunications Department}, \orgname{Sardar Patel Institute of Technology}, \orgaddress{\street{Munshi Nagar, Andheri West}, \city{Mumbai}, \postcode{400058}, \state{Maharashtra}, \country{India}}}
+
+% \affil[2]{\orgdiv{Associate Professor Computer Science Department}, \orgname{Sardar Patel Institute of Technology}, \orgaddress{\street{Munshi Nagar, Andheri West}, \city{Mumbai}, \postcode{400058}, \state{Maharashtra}, \country{India}}}
+
+% \affil[3]{\orgdiv{Associate Professor Electronics Department}, \orgname{Sardar Patel Institute of Technology}, \orgaddress{\street{Munshi Nagar, Andheri West}, \city{Mumbai}, \postcode{400058}, \state{Maharashtra}, \country{India}}}
+
+
+\author[1]{\small\fnm{Aditya} \sur{Kulkarni*}}\email{adityack100@gmail.com}
+\author[1]{\small\fnm{Harish} \sur{Balasubramanian}}\email{harish.bala2001@yahoo.com}
+\author[1]{\small\fnm{Vrushali} \sur{Varude}}\email{rituvarude182@gmail.com}
+\author[2]{\small\fnm{Dr. Sujata} \sur{Kulkarni}}\email{sujata\_kulkarni@spit.ac.in}
+\author[2]{\small\fnm{Dr. Kiran} \sur{Talele}}\email{kiran.talele@spit.ac.in}
+
+\affil[1]{\small\orgdiv{Electronics and Telecommunications Department}, \orgname{Sardar Patel Institute of Technology}, \orgaddress{\street{Munshi Nagar, Andheri West}, \city{Mumbai}, \postcode{400058}, \state{Maharashtra}, \country{India}}}
+\affil[2]{\small\orgdiv{Associate Professor Electronics and Telecommunications Department}, \orgname{Sardar Patel Institute of Technology}, \orgaddress{\street{Munshi Nagar, Andheri West}, \city{Mumbai}, \postcode{400058}, \state{Maharashtra}, \country{India}}}
+
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+
+% \abstract{The agricultural sector in India faces numerous challenges, including crop losses, increased pesticide usage, and environmental degradation. To address these issues, integrating advanced technologies such as Unmanned Aerial Vehicles (UAVs) holds significant promise. However, the effective adoption of UAV-based precision farming in India requires overcoming various key challenges, including limited awareness among farmers, high upfront costs, and the need for effective data interpretation. This paper proposes a novel approach, "Drones for Smart Agriculture," which leverages synchronized systems comprising drones and ground robots to provide cost-effective and efficient solutions tailored to the needs of Indian farmers. Through the development of lightweight surveillance drones equipped with multispectral imaging technology and ground robots for precise pesticide spraying, this approach aims to overcome the limitations of current drone technologies while addressing agricultural challenges. By empowering farmers with actionable insights and sustainable practices, the proposed solution seeks to drive long-term agricultural growth and resilience in India.}
+
+\abstract {The agricultural sector in India is crucial to the economy but faces significant challenges, including crop losses, excessive pesticide usage, and environmental degradation. Integrating advanced technologies like Unmanned Aerial Vehicles (UAVs) offers promising solutions, yet effective adoption is hindered by limited farmer awareness, high upfront costs, and the need for efficient data interpretation. This paper presents "Drones for Smart Agriculture," a synchronized system of drones and ground robots designed to provide cost-effective and efficient solutions for Indian farmers. The system includes lightweight surveillance drones with multispectral imaging for crop monitoring and ground robots for precise pesticide application. A prototype 5 kg drone, built on a robust Tarot 650 frame, effectively carries a 700g payload, optimizing flight performance at 50m for multispectral analysis and 5m for RGB imaging. The research utilized datasets from a farm in Palghar, India, and the NLB dataset, expanded from 1,019 to 10,722 maize leaf blight images through data augmentation. The MobileNetV1 algorithm achieved 87.5 \% accuracy in leaflet health detection, outperforming other methods. NDVI analysis also provided clearer representations of crop health compared to GNDVI and NDRE. By empowering farmers with actionable insights and sustainable practices, this approach aims to enhance agricultural productivity and resilience in India.}
+
+\keywords{Crop Monitoring; Data Augmentation; Drones; Flight Performance; GNDVI (Green Normalized Difference Vegetation Index); Ground Robots; Leaflet Health Detection; Lightweight Surveillance Drones; MobileNetV1 Algorithm; Multispectral Imaging; NDRE (Normalized Difference Red Edge); NDVI (Normalized Difference Vegetation Index); Payload; RGB Imaging; Synchronized Systems}
+
+\maketitle
+
+\section{Impact}\label{sec1}
+The research contributes to precision agriculture by implementing synchronized systems of drones and ground robots, reducing the time required for pesticide spraying and enhancing safety for farmers. By minimizing pesticide usage, it ensures safer crop consumption and facilitates export opportunities, potentially boosting the country's GDP. Moreover, the adoption of such technologies fosters the creation of more white-collar jobs, aligning with the broader goals of economic development and sustainability in the agricultural sector.
+
+
+\section{Statement and Declarations}\label{sec2}
+The research leading to these results received funding from the IEEE Aerospace and Electronic Systems Society (AESS) under the Distributed Sensor Technology and Education Initiative (DSTEI), with a financial allocation of \$25,000.
+
+
+\section{Introduction}\label{sec3}
+
+The agricultural sector in India, while being the cornerstone of its economy, grapples with persistent challenges that impede its productivity and sustainability. Conventional farming methods often lack precision and efficiency, resulting in crop losses, heightened pesticide usage, and environmental degradation. To tackle these issues, integrating advanced technologies like Unmanned Aerial Vehicles (UAVs) presents a promising solution. However, effective incorporation of UAV-based precision farming into India's agricultural landscape necessitates addressing various key challenges.
+
+One significant challenge is the limited awareness and adoption of UAV-based precision farming technologies among Indian farmers, particularly those in remote or resource-constrained areas\cite{b1}. This lack of awareness hampers widespread implementation, highlighting the need for educational and outreach efforts. Moreover, while UAV technology has advanced rapidly, the accessibility and affordability of drones equipped with sophisticated sensors remain barriers for small-scale and marginalized farmers\cite{b8}. High upfront costs for acquiring and maintaining UAVs pose challenges to their widespread adoption, especially in resource-constrained settings.  The drones currently available in the market, equipped with pesticide spraying systems\cite{b6}, often suffer from reduced flight times due to the added weight of these systems. Moreover, these high-investment drones are largely unaffordable for the majority of farmers.
+
+Additionally, the effective interpretation of data collected by UAVs into actionable insights presents a considerable challenge. Farmers may lack the necessary expertise or tools to analyze and utilize the data for informed decision-making in real-time\cite{b5}. Moreover, navigating regulatory frameworks related to airspace management, privacy concerns, and safety regulations adds complexity to deploying UAVs for agricultural purposes in India. These regulatory challenges, along with concerns about the sustainable integration of chemical inputs, further complicate the adoption of UAV-based precision farming\cite{b7}.
+
+Despite these challenges, there is immense potential for UAVs to revolutionize agriculture in India. The global agricultural drone market is experiencing rapid growth, indicating the increasing recognition of drones as transformative tools in modern agriculture\cite{b2}. Our market analysis uncovered promising trends indicating substantial growth in the global agricultural drone market, with a projected Compound Annual Growth Rate (CAGR) of 31.5\% expected to reach 17.9 billion dollars by 2031. This market trajectory presents a significant opportunity for the development and deployment of our unique technology at a more affordable price point, thereby addressing the pressing needs of farmers while capitalizing on the expanding agricultural drone market\cite{b3}. 
+
+This paper aims to harness this potential by developing innovative solutions tailored to the needs of Indian farmers. Our project proposes a unique solution that leverages a synchronized system comprising drones and robots. By employing a lightweight drone equipped solely with surveillance equipment, we aim to enhance durability and reduce weight without inflating costs associated with carrying heavy payloads. The spraying of pesticides will be delegated to a ground robot, which will transport the pesticide to precise locations identified by the drone as areas with unhealthy plants. This integrated approach not only addresses the limitations of current drone technologies but also offers a cost-effective and efficient solution to agricultural challenges. Through collaboration with industry stakeholders, academic institutions, and government agencies, we seek to establish a robust ecosystem for the widespread adoption of drone technology in Indian agriculture. By empowering farmers with actionable insights and sustainable practices, we aim to drive long-term agricultural growth and resilience, ultimately fostering a sustainable future for farming communities across the country. 
+
+Recent advances in smart drone technologies and IoT networks have provided significant benefits to precision agriculture, particularly in areas like field monitoring, resource management, and pesticide spraying. Our work builds on the collaborative drone and IoT systems commonly used in smart cities, adapting them to agricultural needs to improve real-time surveillance and enhance operational efficiency \cite{b34}. Signal strength optimization from IoT-based smart city frameworks ensures seamless communication between drones and ground robots in large fields, a key feature of our synchronized system. Reinforcement learning approaches used in UAV-assisted computation offloading have been instrumental in optimizing task distribution between our UAVs and ground robots. Additionally, advanced 6G networks and Industry 4.0 technologies for real-time data processing provide valuable insights into our system’s scalability and its ability to perform in diverse environments. By integrating these cutting-edge technologies, our solution offers a cost-effective and efficient method tailored to the needs of Indian farmers, reducing pesticide usage and enhancing crop productivity.
+
+A study analyzing pesticide usage across 99,533 fields in Kern County, California \cite{b32}, found that organic fields significantly reduced pesticide use compared to conventional ones. Organic farms, though smaller in field size, were generally on better soil and were four times larger than conventional farms. Organic fields reduced pesticide use by about 31 \%, with a significant decrease in higher toxicity products. This aligns with the benefits seen in UAV-based systems for precision agriculture, which reduce pesticide use \cite{b33} by targeting only pest-affected areas. UAV spraying focuses on 30–50 \% of the field, as opposed to the 100 \% coverage typical of conventional methods, reducing pesticide usage by up to 30 \% \cite{b29}. This approach also saves farmers 50–70 \% of costs \cite{b30} and allows UAVs to treat pest-affected areas 30–60 times faster than manual methods \cite{b31}, enhancing both cost efficiency and environmental sustainability.
+
+In contrast to existing works, our approach emphasizes the separation of drone and ground robot functions to optimize performance, reduce costs, and enhance accessibility for smallholder farmers. By collaborating with industry stakeholders, academic institutions, and government agencies, we seek to establish a robust ecosystem for the widespread adoption of drone technology in Indian agriculture. By empowering farmers with actionable insights and sustainable practices, we aim to drive long-term agricultural growth and resilience, ultimately fostering a sustainable future for farming communities across the country.
+
+\section{Materials And Methods}\label{sec4}
+
+\subsection{Working of drone-image processing-ground robot system for precision agriculture}
+
+The research methodology involves designing and implementing a lightweight surveillance drone weighing 2kg for monitoring agricultural fields along predetermined flight paths. Operating at an altitude of 50 meters, the drone aims to cover a 2000 square meter area per image frame using multispectral imaging technology. The diagram in Figure \ref{fig-1} explains the step by step process of the drone and ground robot systems in pesticide detection and intervention. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Block_Diagram_System.jpg}
+    \caption{Schematic diagram representing the novel drone-robot system for pesticide spraying using precision agriculture }
+    \label{fig-1}
+\end{figure}
+
+The captured images are processed using the Normalized Difference Vegetation Index (NDVI) \cite{b25} to identify potential crop health issues, with red zones indicating areas of concern. Upon detection, the drone descends for closer inspection, utilizing an RGB camera to capture images for pest detection and crop health assessment\cite{b10,b11}.
+
+Data collected is transmitted in real-time to a ground control center via the QGroundControl application, facilitating swift decision-making and intervention. Subsequently, the transmitted coordinates guide precise pesticide spraying in affected areas\cite{b9}.
+
+A secondary drone weighing 5kg complements surveillance efforts, carrying a limited pesticide payload to ensure comprehensive pest management across the agricultural field. The block diagram of the drone-robot system is presented in Figure \ref{fig-2}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{System_Design.jpg}
+    \caption{System Design Block diagram representing the drone-robot system}
+    \label{fig-2}
+\end{figure}
+
+\subsection{Parameters in drone design}
+
+\subsubsection{Drone Altitude}
+Critical for surveillance and data collection.
+\newline
+Set as 50 meters for Multispectral analysis and 5 meters for RGB analysis.
+
+\subsubsection{Drone Speed}
+Essential for efficient coverage and timely data collection.
+\newline
+Set as 18 km/hr for surveillance.
+
+\subsubsection{Payload Weight}
+Impacts drone performance and flight characteristics.
+\newline
+In 2 kg drone - nearly 0
+\newline
+In 5 kg drone - 700 gms
+
+\subsubsection{EO/IR Sensor Specifications}
+Including spectral bands, sensor resolution, global shutter capability, and radiometric calibration.
+\newline
+Take more accurate measuring sensors.
+
+\subsection{Selection of Multispectral camera}
+
+\subsubsection{Spectral Bands}
+The Parrot Sequoia sensor operates in multiple spectral bands, including Red (663 nm), Green (530 nm), Red-Edge (717 nm), and Near Infrared (NIR - 840 nm)
+
+\subsubsection{Sensor Resolution}
+The Parrot Sequoia captures images with a resolution of 1.2 megapixels.
+
+\subsubsection{Global Shutter}
+Equipped with a global shutter, the camera ensures sharp and accurate image capture, even during high-speed motion or vibrations.
+
+\subsubsection{Radiometric Calibration}
+Rigorous radiometric calibration is performed on the Parrot Sequoia, ensuring accurate and consistent measurements of light intensity across different spectral bands.
+
+\subsubsection{Design}
+The Parrot Sequoia features a lightweight and compact design, making it suitable for integration into drones and other aerial platforms.
+
+\subsubsection{Compatibility}
+The Parrot Sequoia is designed to be compatible with a wide range of drones, including fixed-wing and multirotor UAVs, as well as various flight planning and data processing software.
+
+\subsubsection{Altitude}
+The operating altitude for the RGB camera is 5 meters, while for the multispectral camera, it is 50 meters.
+
+\subsubsection{Field of View (FOV)}
+
+% \begin{table}[h]
+% \centering
+% \begin{minipage}{0.4\textwidth}
+% \centering
+% \begin{tabular}{|c|c|}
+% \hline
+% \multicolumn{2}{|c|}{RGB Camera} \\ \hline
+% Horizontal FOV & 64° \\ \hline
+% Vertical FOV & 50° \\ \hline
+% Diagonal FOV & 74° \\ \hline
+% \end{tabular}
+% \end{minipage}
+% \hspace{2cm}
+% \begin{minipage}{0.4\textwidth}
+% \centering
+% \begin{tabular}{|c|c|}
+% \hline
+% \multicolumn{2}{|c|}{Single-band Camera} \\ \hline
+% Horizontal FOV & 62° \\ \hline
+% Vertical FOV & 49° \\ \hline
+% Diagonal FOV & 74° \\ \hline
+% \end{tabular}
+% \end{minipage}
+% \caption{Field of View (FOV) of Parrot Sequoia Camera}
+% \label{tab:fov}
+% \end{table}
+
+\begin{table}[h]
+\centering
+\caption{Field of View (FOV) of Parrot Sequoia Camera}
+\label{tab:fov}
+\begin{tabular}{c c}
+\begin{minipage}{0.4\textwidth}
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\multicolumn{2}{|c|}{RGB Camera} \\ \hline
+Horizontal FOV & 64° \\ \hline
+Vertical FOV & 50° \\ \hline
+Diagonal FOV & 74° \\ \hline
+\end{tabular}
+\end{minipage} &
+\hspace{2cm}
+\begin{minipage}{0.4\textwidth}
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\multicolumn{2}{|c|}{Single-band Camera} \\ \hline
+Horizontal FOV & 62° \\ \hline
+Vertical FOV & 49° \\ \hline
+Diagonal FOV & 74° \\ \hline
+\end{tabular}
+\end{minipage}
+\end{tabular}
+\end{table}
+
+****What is FOV and mention table 1 in it
+
+\subsubsection{Multispectral Camera Specifications}
+% \begin{table}[h]
+% \centering
+% \begin{tabular}{|l|l|}
+% \hline
+% \textbf{Parameter} & \textbf{Value} \\ \hline
+% Effective Focal Length (Feff) for Multispectral (MS) & 1561.2 mm \\ \hline
+% Effective Focal Length (Feff) for RGB & 3049.3 mm \\ \hline
+% Area Covered (m²) for Multispectral (MS) & 2331.54 \\ \hline
+% Area Covered (m²) for RGB & 20.20 \\ \hline
+% Pixel Ground Resolution for Multispectral (MS) & 0.016013 \\ \hline
+% Pixel Ground Resolution for RGB & 0.000820 \\ \hline
+% Cost & \$3400 (Approx. Rs 285,000) \\ \hline
+% Flight Time & 15 minutes (900 seconds) \\ \hline
+% FPS of Camera & 10 FPS \\ \hline
+% Drone Speed during Surveillance & 18 km/hr (5 m/s) \\ \hline
+% Total Area of Surveillance in Each Flight & 20,983,860 m² (Multispectral), 181,800 m² (RGB) \\ \hline
+% \end{tabular}
+% \caption{Technical Specifications of Parrot Sequoia}
+% \label{tab:specs}
+% \end{table}
+
+\begin{table}[h]
+\centering
+\caption{Technical Specifications of Parrot Sequoia}
+\label{tab:specs}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\ \hline
+Effective Focal Length (Feff) for Multispectral (MS) & 1561.2 mm \\ \hline
+Effective Focal Length (Feff) for RGB & 3049.3 mm \\ \hline
+Area Covered (m²) for Multispectral (MS) & 2331.54 \\ \hline
+Area Covered (m²) for RGB & 20.20 \\ \hline
+Pixel Ground Resolution for Multispectral (MS) & 0.016013 \\ \hline
+Pixel Ground Resolution for RGB & 0.000820 \\ \hline
+Cost & \$3400 (Approx. Rs 285,000) \\ \hline
+Flight Time & 15 minutes (900 seconds) \\ \hline
+FPS of Camera & 10 FPS \\ \hline
+Drone Speed during Surveillance & 18 km/hr (5 m/s) \\ \hline
+Total Area of Surveillance in Each Flight & 20,983,860 m² (Multispectral), 181,800 m² (RGB) \\ \hline
+\end{tabular}
+\end{table}
+
+****Why multispectral camera and how is this significance of this specifications and mention the table 2.
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of Camera Specifications}
+    \adjustbox{\textwidth}{
+    \begin{tabular}{p{3cm} p{3cm} p{3cm} p{3cm}}
+    \toprule
+    \textbf{Camera Names} & \textbf{RedEdge - P} & \textbf{PARROT} & \textbf{Blackbird V2} \\
+    \midrule
+    \textbf{Type of Camera} & Multispectral & Multispectral & Hyperspectral \\
+    \textbf{Price of Camera} & 7995 USD & 3400 USD & 36388 USD \\
+    \midrule
+    \textbf{FOV of Camera} & \multicolumn{3}{p{9cm}}{\textbf{Multispectral (MS):} HFOV: 50 degrees, VFOV: 38 degrees; \textbf{Panchromatic (PAN):} HFOV: 44 degrees, VFOV: 38 degrees; \textbf{RGB:} HFOV: 64 degrees, VFOV: 50 degrees; HSI FOV = 33°, RGB FOV = 37°} \\
+    \midrule
+    \textbf{Effective focal length Feff} & Multispectral (MS) Feff=3236mm, Panchromatic Feff=6186 mm & Multispectral (MS) Feff=1561.2 mm, Panchromatic Feff=3049.3 mm & HSI Feff=5.1837 mm, RGB Feff=5.8554 mm \\
+    \midrule
+    \textbf{Area Covered} & Multispectral (MS) = 56.2377 m2, Panchromatic (PAN) = 39.7309 m2 & Multispectral (MS) = 2331.54 m2, RGB = 20.20 m2 & HSI = 1481 m2, RGB = 16.73 m2 \\
+    \midrule
+    \textbf{Pixel Ground Resolution} & Multispectral (MS) = 0.0077m/pixel, Panchromatic = 0.0040m/pixel & Multispectral (MS) = 0.0077m/pixel, Panchromatic = 0.0040m/pixel & HSI = 0.02743m/pixel, RGB = 0.00093m/pixel \\
+    \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+****Table 3 shows the camera specifications comparision in finalising the camera.
+
+
+\subsection{Thrust to Weight Ratio}
+
+**** Proposed appraoch is focused on the design of 2 Kg drone which is shown in the table 4. The mathematical approach of selection of component of this drone is discussed in this section. The main parameter for this would be thrust-to-weight ratio.
+
+The thrust-to-weight ratio (TWR) measures the balance between the force generated by a vehicle's propulsion system and its overall weight. It's a crucial factor in determining a vehicle's ability to achieve flight and carry payloads\cite{b4}. A higher TWR indicates better performance and maneuverability, while a lower ratio may result in sluggishness and reduced carrying capacity. Optimizing TWR involves designing a powerful propulsion system relative to the vehicle's weight.
+
+\[
+TWR = \frac{Total \, Thrust}{Total \, Weight}
+\]
+
+TWR \textgreater{} 1 - Drone can generate more thrust than its own weight, allowing it to take off vertically or maintain a stable hover.
+\newline
+TWR \textless{} 1 - Drone may have difficulty taking off vertically or hovering and may require forward motion to generate lift.
+\newline
+The optimal TWR for a drone depends on its intended use and design.
+
+\begin{table}[h]
+\centering
+\caption{Selected Mechanical Components of 2 kg Drone}
+\label{tab:components}
+\begin{tabular}{|c|l|r|}
+\hline
+\textbf{Sr. No} & \textbf{Component Name} & \textbf{Weight (g)} \\ \hline
+1 & Drone Frame (X-Shaped)-For Quadcopter & 400 \\
+2 & Propellers & 100 \\
+3 & EMAX MT2213 935KV BLDC for Drone - Red Cap (CCW) & 106 \\
+4 & EMAX MT2213 935KV BLDC-Black Cap (CW) & 106 \\
+5 & Emax BLHeli Series 30A ESC with Oneshot (Original) & 112 \\
+6 & Pixhawk 2.4.8 (Flight Controller) - with switch, LED, Buzzer & 40 \\
+7 & Anti Vibration for Flight Controller & 24 \\
+8 & Power Module V6.0 (XT60 Plug) & 24 \\
+9 & NEO M8N GPS Module with Stand (Ready to Sky) & 23 \\
+10 & FlySky i6X (Transmitter) & 392 \\
+11 & FS-iA10B & 15 \\
+12 & Orange 5200mAh 4S Battery & 488 \\
+13 & IMAX B6 80W 6A Battery Charger & 277 \\
+14 & Battery Straps & 8 \\ \hline
+\end{tabular}
+\end{table}
+
+The thrust from one motor is 860 g, and the total thrust from four motors is $860 \times 4 = 3440$ g.
+
+The total weight of the drone is calculated as follows:
+\begin{equation*}
+\text{Total weight} = 1446 \text{ g}
+\end{equation*}
+
+The thrust-to-weight ratio is determined by dividing the total thrust by the total weight:
+\[
+\text{Thrust to Weight Ratio} = \frac{3440 \text{ g}}{1446 \text{ g}} = 2.381
+\]
+
+Since the thrust-to-weight ratio is greater than 2, which is a widely accepted safety threshold, the drone is deemed appropriate and safe to fly.
+
+\subsection{Multispectral Image Analysis}
+
+\subsubsection{NDVI (Normalized Difference Vegetation Index)}
+NDVI is a widely used vegetation index that quantifies the presence and health of vegetation based on the reflectance of near-infrared (NIR) \cite{b27} and red light. It is calculated using the formula:
+
+\begin{equation}
+NDVI Index = \frac{NIR - Red}{NIR + Red}
+\end{equation}
+
+NDVI values range from -1 to 1, where values closer to 1 indicate dense and healthy vegetation, while values closer to -1 indicate non-vegetated areas and values around 0 represent soil or water \cite{b28}.
+
+\subsubsection{GNDVI (Green Normalized Difference Vegetation Index)}
+GNDVI is a vegetation index similar to NDVI but utilizes the green band instead of the red band. It is calculated using the formula: \cite{b26}
+
+\begin{equation}
+GNDVI Index = \frac{NIR - Green}{NIR + Green}
+\end{equation}
+
+GNDVI is particularly useful for estimating photosynthetic activity and determining water and nitrogen uptake in vegetation.
+
+
+\subsubsection{Red-edge NDVI}
+Red-edge NDVI is a variation of NDVI that utilizes the red-edge band, which lies between the red and NIR wavelengths. This index is sensitive to chlorophyll content in leaves, variability in leaf area, and soil background effects. It is calculated using the formula:
+
+\begin{equation}
+Red Edge NDVI Index = \frac{NIR - Red Edge}{NIR + Red Edge}
+\end{equation}
+
+Red-edge NDVI provides additional information about vegetation health and can be particularly useful for detecting subtle changes in vegetation conditions. Figure \ref{fig-3} shows the reflection of different spectrums of light by leaves, which is crucial for multispectral based crop health monitoring.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Leaf and reflecting multispectral bands.jpg}
+    \caption{Reflection of different spectrums of light by leaves}
+    \label{fig-3}
+\end{figure}
+
+**** why is the comparision of this method is significant and how it is useful to our application. Table 5 shows the comparision of this.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of multispectral methods}
+    \begin{tabular}{p{2.5cm}p{2.5cm}p{2.5cm}p{2.5cm}}
+        \toprule
+        Metric & NDVI & NDRE & GNDVI \\
+        \midrule
+        Sensitivity to Vegetation Health & Moderate to High & High & Moderate \\
+        Correlation with Ground Truth Data & Generally Good & Typically Good & Variable \\
+        Dynamic Range & Moderate to High & High & Moderate \\
+        Saturation Point & Moderate & Higher & Moderate \\
+        Spatial Resolution & Varies with Sensor & Varies with Sensor & Varies with Sensor \\
+        Spectral Resolution & Near-Infrared (NIR) and Red Bands & NIR and Red Edge Bands & Green and NIR Bands \\
+        Seasonal Consistency & Generally Consistent & Highly Sensitive to Plant Stress & Seasonally Variable \\
+        Robustness to Atmospheric Effects & Affected by Atmospheric Conditions & Affected by Atmospheric Conditions & Affected by Atmospheric Conditions \\
+        Data Availability and Cost & Widely Available, Cost Varies & Availability Varies, Cost May Vary & Generally Available, Cost Varies \\
+        Application-specific Considerations & Widely Used in Agriculture, Remote Sensing & Used in Vegetation Stress Monitoring & Suitable for Agriculture, Ecosystems \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\newpage
+
+\subsection{Image Processing for Health Analysis of Crops}
+
+In this study, we aim to enhance the YOLOv9 architecture for efficient and accurate detection of maize leaf blight. This involves significant improvements in the model's neck, backbone, and loss function. We use the NLB dataset, a large collection of annotated Northern Leaf Blight images, to train and evaluate our model. The dataset includes images captured from handheld devices, booms, and drones, allowing us to test the model's robustness across various conditions. Our enhancements aim to improve feature extraction, reduce computational complexity, and increase detection accuracy. As shown in Figure \ref{fig-4}, the frame selection process is a key step in the image analysis workflow.
+Figure \ref{fig-5} illustrates the entire process of leaf segmentation and analysis for detecting maize leaf blight.
+
+\subsubsection{Improved YOLOv9 Architecture}
+\begin{itemize}
+
+\item Neck Enhancements: 
+The original YOLOv9 architecture used the ADown layer to increase the network’s receptive field and reduce computational expenses. However, this resulted in less granular feature maps, hindering dense predictions. The 'GhostConv' layer replaces the ADown layer to overcome this limitation. GhostConv retains the original features and expands the receptive field by using half of the feature channels for 5x5 DSConv, reducing unnecessary computations and enhancing detection accuracy.
+
+The RepNCSPELAN4 layer, used in the original architecture for feature extraction, has been replaced with the C3Ghost layer. This change aims to improve feature expression performance and minimize floating-point operations (FLOPs) during feature channel fusion. The new design integrates GhostConv and C3Ghost layers, enhancing feature expression and discrimination through more complex feature fusion and refinement.
+
+\item Backbone Enhancements: 
+The enhanced backbone architecture replaces the original convolutional layers with GhostConv layers, which use normal filters to create an intermediate feature map followed by group convolution. This approach improves feature extraction efficiency while reducing computational demands. The C3Ghost layer replaces the RepNCSPELAN4 layer, further streamlining feature extraction and maintaining detection accuracy. Additionally, the ADown layer has been replaced with GhostConv layers, improving the network’s ability to capture and process complex visual data.
+
+The C3TR layer is introduced, incorporating Patch Embedding procedures to partition input images into blocks and sending them to a Transformer Encoder for feature extraction. This enhances the backbone architecture’s capacity to extract significant information from images, leading to improved object identification and recognition performance.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Frame Segmentation Flowchart.jpg}
+    \caption{Frame Selection Flowchart}
+    \label{fig-4}
+\end{figure}
+
+\item Loss Function Enhancement: 
+The Wise IoU (WIoU) loss function replaces the previous loss function in the YOLOv9 architecture. The WIoU loss function uses a dynamic non-monotonic focusing mechanism to evaluate anchor box quality, reducing penalties for geometric elements when training data is of poor quality. This improves bounding box regression and encourages higher generalization. The WIoU loss function enhances the model's capacity to handle various challenging situations, increasing its efficacy in practical applications..
+\end{itemize}
+
+\subsubsection{Dataset}
+The NLB dataset, the largest collection of annotated Northern Leaf Blight (NLB) photos, was used for this study. This dataset was acquired using a DJI Matrice 600 sUAS camera, a camera mounted on a 5-meter boom, and handheld cameras. The handheld dataset, with 7669 annotations and 1019 photos, was the focus due to its clarity. Data augmentation techniques were applied to address size and label classification imbalances, increasing the dataset to 10722 photos. The dataset was split 7:3 into training and validation sets to ensure thorough model assessment.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Leaf Segmentation Flowchart.jpg}
+    \caption{Leaf Segmentation and Analysis Flowchart}
+    \label{fig-5}
+\end{figure}
+
+\subsection{Ground Robot Design and Path planning}
+
+\subsubsection{Preprocessing of .las file}
+
+Light Detection and Ranging (LiDAR) data obtained from the ground robot is typically stored in .las files. Before analysis, preprocessing of these files is crucial. LiDAR data usually contains information about depth, delta, resistivity, spontaneous potential (SP) \cite{b21}, and gamma ray measurements. The .las file is parsed to extract this data, which is then stored in a structured format such as a dataframe. 
+
+Preprocessing involves cleaning the data and converting it into a suitable format for algorithmic analysis. For example, removing noise, outliers, or redundant information \cite{b20} and ensuring uniformity in data representation are common preprocessing steps. 
+
+\subsubsection{Conversion of .las file to grid}
+
+To apply pathfinding algorithms on the LiDAR data, it needs to be converted into a grid format. This involves creating a binary grid based on the resistivity values obtained from the LiDAR data. The continuous resistivity measurements are discretized into a binary format, classifying areas as either high or low resistivity. 
+
+This binary grid serves as the foundation for various geospatial analyses, such as identifying geological features, delineating boundaries, or detecting anomalies. By converting the resistivity values into a binary representation, the data becomes more manageable and suitable for spatial analysis.
+
+\subsubsection{Implementation of A* + RRT Algorithm}
+
+A* (A-star) algorithm is a widely used pathfinding algorithm known for its efficiency and optimality. It is used in combination with the Rapidly-exploring Random Trees (RRT) algorithm to navigate through the grid created from the LiDAR data. \cite{b17}
+
+A* algorithm is a graph traversal and path search algorithm that finds the shortest path between a given start node and a goal node. RRT algorithm, on the other hand, is a sampling-based algorithm used for motion planning. By combining these algorithms, we can efficiently explore the search space and find an optimal path through complex environments.
+
+\subsubsection{Frame Acquiring for Ground Robot Module}
+
+The hardware component of the ground robot module involves acquiring a suitable chassis. A flexible and expandable off-road Unmanned Ground Vehicle (UGV) chassis is chosen for its compatibility with agricultural terrains\cite{b16}. This chassis supports multiple host computers and is equipped with an ESP32 slave computer, allowing for external control and communication.
+
+
+\section{Results}
+
+\subsection{Structural and Propulsion Components Selection}
+
+The 5 kg drone's design integrates the Tarrot 650 frame for its robustness and stability, essential for agricultural tasks. The propulsion system comprises eighteen 5.5-inch carbon fiber propellers paired with Tarot 5008 340Kv BLDC motors, managed by a ReadytoSky 80A ESC for high electrical load handling. This configuration ensures the drone's ability to produce up to 16 kg of thrust at 100\% throttle and 8 kg at 50\% throttle, demonstrating its capability to carry significant payloads efficiently.
+
+Navigation and control are facilitated by a Pixhawk 2.4.8 Flight Controller with PX4 32 Bit Autopilot, equipped with an anti-vibration mount to reduce interference. Positioning accuracy is achieved through the SE 100 GPS+ with GPX holder from Radiolink. Communication is maintained over long distances using a 433MHz 500mW Telemetry set. The drone's power needs are met by a Lemon 6200mAh 4S 45C/90C Lithium Polymer Battery for extended missions, and a secondary 1300mAh 3S 45C/90C pack for auxiliary power, managed by a Power Module V6.0 with an XT60 plug to prevent electrical issues.
+
+A lightweight 2-AXIS Brushless Gimbal stabilizes the footage for monitoring and mapping, enhancing the quality of agricultural data collection. The pilot’s interactions are managed through a Radiolink AT10 2.4GHz 12CH RC Drone Remote, allowing precise control over the drone's operations. The prototypes of the drone and ground robot are shown in Figure \ref{fig-6}.
+
+\subsection{Impact of Drone Altitude, Speed, and Payload Weight}
+
+The impact of various design parameters was also evaluated:
+\begin{itemize}
+    \item \textbf{Drone Altitude}: The altitude was set at 50 meters for multispectral analysis and 5 meters for RGB analysis, ensuring optimal data collection and surveillance.
+    \item \textbf{Drone Speed}: Set at 18 km/hr for surveillance, ensuring efficient coverage and timely data collection.
+    \item \textbf{Payload Weight}: The 2 kg drone had nearly zero payload weight, while the 5 kg drone carried approximately 700 grams. These configurations impacted the drone's performance and flight characteristics, with higher payloads reducing flight times and maneuverability.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{ccc}
+
+    \includegraphics[width=0.56\textwidth]{5kg Drone.png} &
+    \includegraphics[width=0.33\textwidth]{Ground Robot cropped.png} \\
+    % 5kg drone prototype & ground robot prototype \\
+\end{tabular}
+    \caption{5kg drone prototype \& ground robot prototype}
+    \label{fig-6}
+\end{figure}
+
+\subsection{NDVI Analysis}
+
+The Parrot Multispectral camera was chosen for its FOV parameters and low cost. It provided a horizontal field of view (HFOV) of 62° and a vertical field of view (VFOV) of 49°. The NDVI algorithms were compared with other methods such as GNDVI, and NDRE methods.
+
+The original field image is given in Figure \ref{fig-7}
+After comparison, the results of the image obtained in Figure \ref{fig-8} and show a more visually differentiating representation when using the NDVI analysis as compared to other methods.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Original field image.png}
+    \caption{Original Image of field for Multispectral analysis}
+    \label{fig-7}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{ccc}
+    \includegraphics[width=0.33\textwidth]{NDVI_result.png} &
+    \includegraphics[width=0.33\textwidth]{GNDVI_result.png} &
+    \includegraphics[width=0.33\textwidth]{NDRE_result.png} \\
+    NDVI & GNDVI & NDRE \\
+
+\end{tabular}
+\caption{Results of multispectral analysis using NDVI, GNDVI and NDRE}
+\label{fig-8}
+\end{figure}
+
+\subsection{Machine Learning Algorithm for Leaflet Analysis}
+
+The implementation of the MobileNetV1 algorithm for leaflet analysis proved effective. The model achieved an accuracy of 87.5\% on the New Plant Disease Dataset, with a precision of 89\% and a recall of 85\%. These metrics were significantly better compared to other tested algorithms. Figure \ref{fig-5} illustrates the process of leaf segmentation and analysis for detecting maize leaf blight.
+
+*** After experimental testing the analysis of leaf health from drone captured frame is presented in Table 6.
+
+\begin{table}[h]
+\centering
+\caption{Analysis of Leaf Health from Drone-Captured Frames}
+\label{tab:leaf_health}
+\begin{tabular}{ccccccc}
+\toprule
+Frame No. & No. of Leaves & Healthy & Not Healthy & \% Not Healthy & Decision & Expected \\
+\midrule
+1  & 322 & 8  & 314 & 97.52 & Unhealthy & Unhealthy \\
+2  & 138 & 66 & 72  & 52.17 & Unhealthy & Healthy \\
+3  & 75  & 57 & 18  & 24.00 & Healthy   & Healthy \\
+4  & 43  & 12 & 31  & 72.09 & Unhealthy & Unhealthy \\
+5  & 114 & 29 & 85  & 74.56 & Unhealthy & Unhealthy \\
+6  & 69  & 17 & 52  & 75.36 & Unhealthy & Unhealthy \\
+7  & 38  & 7  & 31  & 81.58 & Unhealthy & Healthy \\
+8  & 97  & 87 & 10  & 10.31 & Healthy   & Healthy \\
+9  & 33  & 13 & 20  & 60.61 & Unhealthy & Healthy \\
+10 & 76  & 65 & 11  & 14.47 & Healthy   & Healthy \\
+11 & 127 & 125& 2   & 1.57  & Healthy   & Healthy \\
+\midrule
+\multicolumn{7}{c}{Total Unhealthy: 7, Total Images: 11, Verdict for region: 63.63\% Unhealthy} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The data above is given for the algorithm tested on a video of a farmland. In real conditions, the algorithm shows recall of 1.0 and accuracy of 72.73\%  **** which indicates best fit model in real world environment.
+
+\subsection{Preprocessing and Analysis of LiDAR Data}
+
+The preprocessing of LiDAR data, obtained from the ground robot and stored in .las files, involved cleaning and converting the data into a binary grid format based on resistivity values. This binary grid facilitated various geospatial analyses, such as identifying geological features and detecting anomalies, ensuring accurate and effective navigation of the ground robot.
+
+
+\subsection{A* RRT Algorithm for Ground Robot Navigation}
+
+The A* + RRT pathfinding algorithm was implemented to navigate complex terrains using an unmanned ground robot. The algorithm's effectiveness is demonstrated in the MATLAB plot in Figure \ref{fig-9} shown below, which visualizes the pathfinding process.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{RRT Path finding algorithm result.png}
+    \caption{Obtained path for ground robot using MATPLOTLIB visualization}
+    \label{fig-9}
+\end{figure}
+
+\subsection{Data Transmission and Ground Control}
+
+The data collected by the UAVs was successfully transmitted in real-time to a ground control center using the QGroundControl application. This facilitated swift decision-making and intervention, ensuring precise pesticide spraying in affected areas. The secondary drone weighing 5 kg complemented the surveillance efforts, carrying a limited pesticide payload to ensure comprehensive pest management across the agricultural field.
+
+
+\section{Discussion}
+
+\subsection{Implications of Results and Objectives}
+
+The "Drones for Smart Agriculture" initiative aimed to tackle India's agricultural challenges such as crop losses, excessive pesticide usage, and environmental degradation by integrating UAVs and ground robots. Our objectives included developing cost-effective solutions, enhancing crop health monitoring, and optimizing pesticide application. Our results align with these objectives, demonstrating that using lightweight surveillance drones and ground robots significantly improves agricultural precision and efficiency.
+
+Implementing UAVs with multispectral imaging enabled accurate crop health monitoring. NDVI analysis facilitated early detection of unhealthy plants, allowing timely interventions. Ground robots addressed the limitations of current drone technologies, such as reduced flight times and high costs, by carrying the pesticide payloads. This approach reduced pesticide usage and minimized environmental impact, promoting sustainable farming practices.
+
+\subsection{Broader Issues and Expected Results}
+
+Broader issues include the scalability and sustainability of UAV-based precision agriculture in India. Our results were expected and supported our aims, showing the feasibility and effectiveness of integrating UAVs and ground robots. The approach provided a practical solution to high costs and limited flight times, making precision agriculture more accessible and affordable for small-scale farmers.
+
+Our findings are consistent with other studies showing UAVs improve crop monitoring and reduce pesticide usage. For example, UAVs provide high-resolution images for crop health assessment and optimize pesticide application through targeted spraying\cite{kim2019uavs, garcia2020dronaway}. Our research extends these findings by integrating ground robots, further enhancing precision and efficiency.
+
+\subsection{Addressing Unexpected Results and Future Directions}
+
+While results were generally as expected, variations in the effectiveness of different vegetation indices for crop health assessment were noted. NDVI analysis provided more distinguishing representations compared to GNDVI and NDRE, indicating its superior sensitivity. Future research should explore combining multiple indices for more accurate crop health monitoring.
+
+Deploying UAVs and ground robots in diverse agricultural settings presents challenges related to terrain, weather, and crop types. Future work should optimize systems for different conditions, involving adaptive algorithms for path planning and data analysis, and designing robust hardware for varying weather.
+
+\subsection{Limitations and Future Implications}
+
+\subsubsection{Limitations of UAV and Ground Robot Integration}
+A key limitation of the proposed system lies in the initial investment cost. Although UAVs and ground robots offer a long-term cost-effective solution by reducing pesticide usage and improving crop yields, the upfront cost of purchasing and deploying these technologies remains prohibitively high for smallholder farmers. The integration of advanced sensors such as multispectral cameras further escalates these costs, making the system inaccessible to many farmers in resource-constrained regions. To address this, future iterations of the system should explore cost-reduction strategies, such as using locally sourced components or promoting government subsidies and financial support to facilitate adoption.
+
+Battery life and flight time of the UAVs pose another operational limitation. With a flight time restricted to approximately 15 minutes, the system's capacity to monitor large agricultural areas in a single session is limited. This necessitates frequent battery replacements or recharging, which could reduce the overall efficiency of the system during critical periods of crop health monitoring. Addressing this limitation requires advancements in battery technology or the integration of solar-powered UAVs, which could extend operational time and increase system scalability.
+
+The ground robots, although highly effective in delivering precise pesticide applications, face terrain limitations. Uneven or rough agricultural terrains could impede the movement of ground robots, particularly in large fields with variable topography. Although the A* and RRT pathfinding algorithms enable efficient navigation, these approaches may struggle in highly irregular landscapes. Future research should investigate the development of more robust robotic platforms capable of handling complex terrains, potentially by integrating real-time terrain mapping and adaptive locomotion systems.
+
+Weather sensitivity also poses a critical challenge. UAV operations are significantly affected by adverse weather conditions, such as high winds or heavy rainfall, which can reduce the effectiveness of crop monitoring and pesticide application. Similarly, ground robots could face difficulties in navigating muddy or waterlogged fields, reducing system reliability during rainy seasons. The deployment of this system may therefore be restricted to regions with favorable weather patterns or seasons. The incorporation of weather-resilient technologies or hybrid aerial-ground systems could mitigate these challenges, ensuring consistent performance across different climatic conditions.
+
+\subsubsection{Data Interpretation and Scalability}
+A significant aspect of the proposed system involves real-time data processing and interpretation, which currently relies on NDVI and multispectral imaging for crop health analysis. While these methods have proven effective, they require high computational power and expert knowledge for accurate interpretation. Many farmers in developing regions may not possess the technical skills required to interpret the data effectively. The future success of such technologies will depend on the development of user-friendly interfaces and automated data analytics tools that can convert complex multispectral data into actionable insights with minimal user input.
+
+In terms of scalability, the system has proven effective in small to medium-sized farms, but large-scale implementation remains a challenge. The synchronization of multiple UAVs and ground robots for larger farms would require advanced coordination and higher processing capabilities. Cloud-based platforms or edge computing could provide solutions by enabling remote monitoring and more efficient management of multiple systems across vast agricultural landscapes.
+
+\subsubsection{Regulatory and Ethical Considerations}
+Finally, the widespread adoption of UAVs in agriculture is still subject to regulatory hurdles, particularly concerning airspace management and privacy concerns. Current regulations governing the use of UAVs in agricultural contexts vary significantly by region and country. These regulatory barriers could limit the system’s deployment in certain regions. It will be necessary for stakeholders to collaborate with government agencies to establish clear guidelines for the agricultural use of UAVs, addressing concerns related to airspace safety, privacy, and ethical considerations in pesticide application.
+
+\subsubsection{Future Directions}
+Future research should focus on addressing these limitations by optimizing the system for diverse environmental conditions and reducing the cost barriers for smallholder farmers. Further technological advancements, such as AI-driven data interpretation and advanced navigation systems, are critical for improving the scalability and robustness of the system. The integration of predictive analytics, leveraging historical and real-time data, could further enhance the system’s ability to anticipate agricultural challenges and take preemptive action. Finally, fostering industry and governmental collaborations will be essential to overcome regulatory and financial barriers, ensuring that this technology becomes a cornerstone in the future of precision agriculture.
+
+\section{Conclusion}
+
+% This study validated the efficacy of a synchronized drone and robot system for precision agriculture, accurately identifying and addressing unhealthy crops with targeted pesticide application. UAVs with multispectral cameras successfully conducted NDVI-based field analysis, enabling early detection of crop issues. The ground robots' precise pesticide spraying reduced chemical use and environmental impact.
+
+% The integration of the A* + RRT pathfinding algorithm demonstrated robust navigation across complex terrains. Challenges remain, such as the need for comprehensive user training and clearer regulatory guidelines. The "Drones for Smart Agriculture" project presents a scalable, cost-effective model for enhancing agricultural productivity and sustainability in India and potentially worldwide. Future research should focus on optimizing and scaling the system, addressing environmental challenges, and promoting widespread adoption of precision agriculture technologies.
+
+This study demonstrates the efficacy of a synchronized UAV and ground robot system for precision agriculture, offering a scalable and cost-effective solution to enhance agricultural productivity and sustainability. By leveraging NDVI-based field analysis via UAVs equipped with multispectral cameras, early detection of crop health issues is achieved, while the precise pesticide spraying capabilities of ground robots minimize chemical use and mitigate environmental impact. The integration of the A* + RRT pathfinding algorithm enables robust navigation across complex terrains, further validating the system's applicability in diverse agricultural environments. A key conclusion we can draw from this is that there would be a significant reduction in pesticide usage, with UAV-based systems targeting only 30-50 \% of the field compared to blanket spraying methods. This approach results in up to 30 \% reduction in chemical usage and a projected cost savings of 50-70 \% for farmers, all while addressing environmental risks associated with chemical drift. UAVs’ ability to operate efficiently over large areas also enhances the speed and uniformity of pesticide application, offering a solution that is 30-60 times faster than manual spraying. The broader implications of this research align with the evolving field of Agricultural Intelligence, where AI, machine learning, and IoT-driven data analysis are transforming traditional farming practices. As predictive analytics become more prominent, systems like the one proposed in this study have the potential to anticipate crop health issues, mitigate risks from pests or weather, and optimize resource utilization. Future research should focus on scaling this system, addressing environmental challenges, and promoting widespread adoption of precision agriculture technologies. The synergy between UAVs, ground robots, and AI-driven analysis points to a future where farming becomes smarter, more efficient, and environmentally sustainable, with significant global applications beyond immediate yield improvements.
+
+\section{Conflict of Interest Statement}
+The authors of this paper declare that there are no conflicts of interest regarding the publication of this paper.
+
+Aditya Kulkarni, Harish Balasubramanian, Vrushali Varude, Dr. Sujata Kulkarni, and Dr. Kiran Talele are all affiliated with the Electronics and Telecommunications Department at Sardar Patel Institute of Technology, Mumbai, India. The research leading to these results received funding from the IEEE Aerospace and Electronic Systems Society (AESS) under the Distributed Sensor Technology and Education Initiative (DSTEI), with a financial allocation of \$25,000.
+
+The authors affirm that this funding source did not influence the study's design, data collection, analysis, interpretation of data, the writing of the manuscript, or the decision to publish the results. The authors have no additional financial or personal relationships that could inappropriately influence or bias the content of the paper.
+
+\section{Funding Statement}
+
+This research was supported by the IEEE Aerospace and Electronic Systems Society (AESS) under the Distributed Sensor Technology and Education Initiative (DSTEI), with a financial allocation of \$25,000. The funding was utilized for the acquisition of components for drones, ground robots, multispectral cameras, and related equipment, as well as for covering costs associated with field trials, data analysis, and dissemination of research findings.
+
+\section{Data Availability Statement}
+The datasets generated and analyzed during the current study include multispectral images captured by UAVs, processed NDVI and GNDVI data, and ground truth data used for validation. Some real-life testing data was collected from a farm in Palghar, India. Additionally, data were sourced from the NLB dataset, a critical resource for addressing maize leaf blight disease. The NLB dataset includes 1019 photos with 7669 annotations, acquired using various techniques, and has been expanded to 10722 photos through data augmentation techniques. For NDVI analysis, the Corn field mapped in Brazil dataset from Kaggle, consisting of multispectral images, was utilized.
+
+\newpage
+
+\bibliographystyle{sn-mathphys} % Use the predefined style
+\bibliography{references.bib}
+
+\end{document}
